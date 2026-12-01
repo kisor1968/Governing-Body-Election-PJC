@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Governing Body Election (3 Teacher Representatives) — CU STV App</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-800: #1e293b;
+      --crimson: #881337;
+      --crimson-700: #9f1239;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .top-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-800) 60%, var(--crimson) 100%);
+      color: #ffffff;
+      padding: 20px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .top-header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .top-header h1 {
+      margin: 4px 0 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fde68a;
+    }
+
+    .view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 14px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+
+    .tab-btn.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(136, 19, 55, 0.25);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .formula-box {
+      background: var(--gold-light);
+      border: 1.5px solid #f59e0b;
+      color: var(--navy);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .grid-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .college-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .fixed-college-box {
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--navy);
+      background: #f1f5f9;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    .input-control:focus {
+      outline: none;
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 3px rgba(136, 19, 55, 0.12);
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 9px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: var(--navy-800); }
+
+    .btn-crimson {
+      background: var(--crimson);
+      color: #ffffff;
+    }
+
+    .btn-crimson:hover { background: var(--crimson-700); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #ffffff;
+    }
+
+    .btn-gold:hover { background: #b45309; }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--navy);
+    }
+
+    .btn-secondary:hover { background: #cbd5e1; }
+
+    .btn-danger-sm {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger-sm:hover { background: #fecaca; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+    }
+
+    .calc-steps {
+      margin-top: 14px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.85rem;
+      color: var(--navy);
+      white-space: pre-wrap;
+    }
+
+    .status-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .add-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .add-bar input {
+      flex: 1 1 240px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    th.num, td.num { text-align: center; }
+
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    td input[type="text"],
+    td input[type="number"] {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    td input[type="number"] {
+      width: 96px;
+      text-align: center;
+    }
+
+    tfoot tr {
+      background: #f1f5f9;
+      font-weight: 800;
+    }
+
+    .winner-banner {
+      background: linear-gradient(135deg, #064e3b 0%, var(--navy) 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      border: 2px solid #10b981;
+      margin-bottom: 16px;
+    }
+
+    .winner-banner h3 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      color: #fde68a;
+    }
+
+    .winner-subtitle {
+      margin: -6px 0 14px;
+      font-size: 0.85rem;
+      color: #d1fae5;
+      font-weight: 600;
+    }
+
+    .winner-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .winner-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .winner-card .seat-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fde68a;
+      font-weight: 800;
+    }
+
+    .winner-card .w-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 4px 0;
+    }
+
+    .winner-card .w-meta {
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+
+    .round-log {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+
+    .round-log p {
+      margin: 0 0 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .round-log p:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .hidden-view {
+      display: none;
+    }
+
+    @media print {
+      .top-header, .view-tabs, .btn-row, .add-bar, .college-bar, #quota-card, #candidates-card .btn-danger-sm {
+        display: none !important;
+      }
+      body { background: #ffffff; }
+      .card, .winner-banner { box-shadow: none; border: 1px solid #000; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="top-header-inner">
+      <div>
+        <div class="eyebrow" id="header-college-eyebrow">Prabhu Jagatbandhu College (Affiliated to University of Calcutta) • Governing Body Election (STV)</div>
+        <h1 id="header-main-title">3 Teacher Representatives — Quota &amp; Winner Calculator</h1>
+      </div>
+      <div id="active-quota-pill" style="background: rgba(255,255,255,0.14); padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 0.88rem;">
+        Active Quota: 11 (Seats: 3)
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- View Tabs (All active immediately, switching sections cleanly) -->
+    <nav class="view-tabs" aria-label="Workspace Sections">
+      <button type="button" id="tab-all" class="tab-btn active" onclick="switchView('all')">All Sections (Recommended)</button>
+      <button type="button" id="tab-quota" class="tab-btn" onclick="switchView('quota')">1. Quota Calculator</button>
+      <button type="button" id="tab-candidates" class="tab-btn" onclick="switchView('candidates')">2. Candidates &amp; Preferences</button>
+      <button type="button" id="tab-results" class="tab-btn" onclick="switchView('results')">3. Winners &amp; Round Log</button>
+    </nav>
+
+    <!-- Fixed College Institution Bar -->
+    <section id="college-setup-card" class="card" style="padding: 14px 18px; margin-bottom: 14px;">
+      <div class="college-bar" style="margin-bottom: 0; padding: 0; background: transparent; border: none;">
+        <div class="field" style="margin: 0;">
+          <label>College Name (Affiliated to University of Calcutta)</label>
+          <div id="fixed-college-name" class="fixed-college-box">Prabhu Jagatbandhu College</div>
+        </div>
+        <div>
+          <span id="college-badge-display" style="display: inline-block; background: #fee2e2; color: var(--crimson); border: 1px solid #fecdd3; padding: 8px 12px; border-radius: 9px; font-size: 0.82rem; font-weight: 800;">
+            Institution: Prabhu Jagatbandhu College
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. COUNTING AGENT QUOTA CALCULATOR (Always visible & active on load) -->
+    <section id="quota-card" class="card">
+      <div class="card-header">
+        <h2 id="quota-section-title" class="card-title">1. Counting Agent Quota Calculator — Sample Degree College</h2>
+        <span style="font-size: 0.8rem; color: var(--muted); font-weight: 700;">Instant Live Calculation</span>
+      </div>
+
+      <div class="formula-box">
+        Quota = (Total Valid Votes &divide; (Number of Seats + 1)) + 1
+      </div>
+
+      <div class="grid-inputs">
+        <div class="field">
+          <label for="valid-votes-input">Total Valid Votes</label>
+          <input
+            id="valid-votes-input"
+            type="number"
+            min="0"
+            step="1"
+            value="40"
+            class="input-control"
+            oninput="calculateQuota(false)"
+            onchange="calculateQuota(false)"
+          />
+        </div>
+
+        <div class="field">
+          <label for="seats-input">Number of Seats</label>
+          <input
+            id="seats-input"
+            type="number"
+            min="1"
+            step="1"
+            value="3"
+            class="input-control"
+            oninput="calculateQuota(false)"
+            onchange="calculateQuota(false)"
+          />
+        </div>
+
+        <div class="field">
+          <label>Calculated Integer Quota</label>
+          <div id="quota-result-display" class="input-control" style="background: #f1f5f9; font-weight: 800; color: var(--crimson);">
+            11
+          </div>
+        </div>
+      </div>
+
+      <div id="quota-steps-box" class="calc-steps"></div>
+
+      <div class="btn-row">
+        <button type="button" id="btn-calc-quota" class="btn btn-primary" onclick="calculateQuota(true)">
+          Calculate Quota
+        </button>
+        <button type="button" id="btn-use-quota" class="btn btn-gold" onclick="useQuotaInElection()">
+          Use This Quota in Election
+        </button>
+        <span id="quota-confirm-msg" style="font-size: 0.84rem; font-weight: 700; color: var(--success-text);"></span>
+      </div>
+    </section>
+
+    <!-- 2. CANDIDATE & PREFERENCE TALLY MANAGER -->
+    <section id="candidates-card" class="card">
+      <div class="card-header">
+        <h2 id="candidates-section-title" class="card-title">2. Candidate &amp; Preference Tally Manager — Sample Degree College</h2>
+        <span style="font-size: 0.8rem; color: var(--muted); font-weight: 700;">Enter 1st, 2nd &amp; 3rd Preferences</span>
+      </div>
+
+      <div class="add-bar">
+        <input
+          id="new-candidate-name"
+          type="text"
+          class="input-control"
+          placeholder="New Candidate Name (e.g., Dr. Soma Mukherjee)"
+          onkeydown="handleNewCandidateKey(event)"
+        />
+        <button type="button" id="btn-add-candidate" class="btn btn-crimson" onclick="addCandidateFromInput()">
+          + Add Candidate
+        </button>
+        <button type="button" id="btn-add-blank" class="btn btn-secondary" onclick="addBlankRow()">
+          + Add Blank Row
+        </button>
+        <button type="button" id="btn-load-sample" class="btn btn-secondary" onclick="loadSampleCandidates()">
+          Load Sample Candidates
+        </button>
+        <button type="button" id="btn-clear-all" class="btn btn-secondary" onclick="clearAllCandidates()">
+          Clear All
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 48px;" class="num">#</th>
+              <th>Candidate Name</th>
+              <th class="num">1st Pref</th>
+              <th class="num">2nd Pref</th>
+              <th class="num">3rd Pref</th>
+              <th style="width: 96px;" class="num">Action</th>
+            </tr>
+          </thead>
+          <tbody id="candidates-tbody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2">Live Totals</td>
+              <td id="total-p1" class="num">0</td>
+              <td id="total-p2" class="num">0</td>
+              <td id="total-p3" class="num">0</td>
+              <td class="num">—</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="btn-calculate-winners" class="btn btn-crimson" onclick="calculateAndAnnounceWinners()">
+          Calculate &amp; Announce Winners
+        </button>
+        <button type="button" id="btn-copy-print" class="btn btn-primary" onclick="copyAndPrintResult()">
+          Copy / Print Result
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. WINNER ANNOUNCEMENT & ROUND BREAKDOWN -->
+    <section id="results-card" class="card">
+      <div class="card-header">
+        <h2 id="results-section-title" class="card-title">3. Winner Announcement &amp; Round-by-Round Breakdown — Prabhu Jagatbandhu College</h2>
+        <span id="result-quota-badge" style="font-size: 0.8rem; font-weight: 800; color: var(--crimson);">Quota Used: 11</span>
+      </div>
+
+      <div id="winner-banner" class="winner-banner">
+        <h3 id="winner-banner-title">Elected Teacher Representatives</h3>
+        <div id="winner-banner-subtitle" class="winner-subtitle">College: Sample Degree College (University of Calcutta)</div>
+        <div id="winner-cards" class="winner-grid">
+          <div class="winner-card">
+            <div class="seat-tag">Ready</div>
+            <div class="w-name">Click "Calculate &amp; Announce Winners"</div>
+            <div class="w-meta">Results will appear here with seat-by-seat details.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tie-lot-panel" style="display: none; background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;">
+        <div id="tie-lot-message" style="font-weight: 700; font-size: 0.88rem; margin-bottom: 8px;"></div>
+        <button type="button" id="btn-draw-lot" class="btn btn-gold" onclick="resolveTieByLot()">
+          Draw Presiding Officer Lot for Tie
+        </button>
+      </div>
+
+      <div id="round-log" class="round-log">
+        <p>No calculation run yet. Enter candidate preferences and click <strong>Calculate &amp; Announce Winners</strong>.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Application State
+    const FIXED_COLLEGE_NAME = "Prabhu Jagatbandhu College";
+    let activeQuota = 11;
+    let activeSeats = 3;
+    let lastCalculatedQuota = 11;
+    let lastCalculatedSeats = 3;
+    let pendingTieInfo = null;
+    let lotWinnerId = null;
+
+    let candidates = [
+      { id: 1, name: "Dr. Ananya Sen", p1: 14, p2: 8, p3: 5 },
+      { id: 2, name: "Prof. Subhasish Roy", p1: 11, p2: 10, p3: 6 },
+      { id: 3, name: "Dr. Debashis Chatterjee", p1: 7, p2: 9, p3: 8 },
+      { id: 4, name: "Prof. Mausumi Bose", p1: 5, p2: 7, p3: 9 },
+      { id: 5, name: "Dr. Rakesh Mondal", p1: 3, p2: 6, p3: 7 }
+    ];
+    let nextCandidateId = 6;
+
+    function switchView(viewName) {
+      const tabs = {
+        all: document.getElementById("tab-all"),
+        quota: document.getElementById("tab-quota"),
+        candidates: document.getElementById("tab-candidates"),
+        results: document.getElementById("tab-results")
+      };
+      Object.keys(tabs).forEach(k => {
+        if (tabs[k]) tabs[k].classList.toggle("active", k === viewName);
+      });
+
+      const collegeSec = document.getElementById("college-setup-card");
+      const quotaSec = document.getElementById("quota-card");
+      const candSec = document.getElementById("candidates-card");
+      const resSec = document.getElementById("results-card");
+
+      collegeSec.classList.remove("hidden-view");
+
+      if (viewName === "all") {
+        quotaSec.classList.remove("hidden-view");
+        candSec.classList.remove("hidden-view");
+        resSec.classList.remove("hidden-view");
+      } else if (viewName === "quota") {
+        quotaSec.classList.remove("hidden-view");
+        candSec.classList.add("hidden-view");
+        resSec.classList.add("hidden-view");
+      } else if (viewName === "candidates") {
+        quotaSec.classList.add("hidden-view");
+        candSec.classList.remove("hidden-view");
+        resSec.classList.add("hidden-view");
+      } else if (viewName === "results") {
+        quotaSec.classList.add("hidden-view");
+        candSec.classList.add("hidden-view");
+        resSec.classList.remove("hidden-view");
+      }
+    }
+
+    function getDisplayCollegeName() {
+      return FIXED_COLLEGE_NAME;
+    }
+
+    function applyFixedCollegeName() {
+      const display = getDisplayCollegeName();
+
+      document.title = `${display} — Governing Body Election (3 Teacher Representatives)`;
+      document.getElementById("header-college-eyebrow").textContent =
+        `${display} (Affiliated to University of Calcutta) • Governing Body Election (STV)`;
+      document.getElementById("fixed-college-name").textContent = display;
+      document.getElementById("college-badge-display").textContent =
+        `Institution: ${display}`;
+      document.getElementById("quota-section-title").textContent =
+        `1. Counting Agent Quota Calculator — ${display}`;
+      document.getElementById("candidates-section-title").textContent =
+        `2. Candidate & Preference Tally Manager — ${display}`;
+      document.getElementById("results-section-title").textContent =
+        `3. Winner Announcement & Round-by-Round Breakdown — ${display}`;
+      document.getElementById("winner-banner-subtitle").textContent =
+        `College: ${display} (University of Calcutta)`;
+    }
+
+    function calculateQuota(showMessage) {
+      const votesEl = document.getElementById("valid-votes-input");
+      const seatsEl = document.getElementById("seats-input");
+      const validVotes = Math.max(0, Math.floor(Number(votesEl.value) || 0));
+      const seats = Math.max(1, Math.floor(Number(seatsEl.value) || 3));
+      seatsEl.value = seats;
+
+      const denominator = seats + 1;
+      const exactDiv = validVotes / denominator;
+      const exactPlusOne = exactDiv + 1;
+      const integerQuota = validVotes > 0 ? Math.floor(exactPlusOne) : 0;
+
+      lastCalculatedQuota = integerQuota;
+      lastCalculatedSeats = seats;
+
+      document.getElementById("quota-result-display").textContent = String(integerQuota);
+
+      const exactFormatted = Number.isInteger(exactDiv) ? String(exactDiv) : exactDiv.toFixed(4);
+      const plusOneFormatted = Number.isInteger(exactPlusOne) ? String(exactPlusOne) : exactPlusOne.toFixed(4);
+
+      document.getElementById("quota-steps-box").textContent =
+        `Formula: Quota = (Total Valid Votes ÷ (Number of Seats + 1)) + 1\n` +
+        `Step 1: (${validVotes} ÷ (${seats} + 1)) + 1 = (${validVotes} ÷ ${denominator}) + 1\n` +
+        `Step 2: ${exactFormatted} + 1 = ${plusOneFormatted}\n` +
+        `Integer Quota Threshold (Math.floor(validVotes / (seats + 1)) + 1): ${integerQuota}`;
+
+      if (showMessage) {
+        const msg = document.getElementById("quota-confirm-msg");
+        msg.textContent = `Calculated Quota: ${integerQuota} for ${seats} seat(s) from ${validVotes} valid votes.`;
+      }
+
+      return { quota: integerQuota, seats };
+    }
+
+    function useQuotaInElection() {
+      const calc = calculateQuota(false);
+      activeQuota = calc.quota;
+      activeSeats = calc.seats;
+      pendingTieInfo = null;
+      lotWinnerId = null;
+
+      document.getElementById("active-quota-pill").textContent =
+        `Active Quota: ${activeQuota} (Seats: ${activeSeats})`;
+      document.getElementById("result-quota-badge").textContent =
+        `Quota Used: ${activeQuota} (Seats: ${activeSeats})`;
+      document.getElementById("quota-confirm-msg").textContent =
+        `Active election quota updated to ${activeQuota} for ${activeSeats} seat(s).`;
+    }
+
+    function handleNewCandidateKey(event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        addCandidateFromInput();
+      }
+    }
+
+    function addCandidateFromInput() {
+      const input = document.getElementById("new-candidate-name");
+      const rawName = (input.value || "").trim();
+      const name = rawName || `Candidate ${nextCandidateId}`;
+      candidates.push({
+        id: nextCandidateId++,
+        name,
+        p1: 0,
+        p2: 0,
+        p3: 0
+      });
+      input.value = "";
+      input.focus();
+      pendingTieInfo = null;
+      lotWinnerId = null;
+      renderCandidatesTable();
+    }
+
+    function addBlankRow() {
+      candidates.push({
+        id: nextCandidateId++,
+        name: `Candidate ${nextCandidateId - 1}`,
+        p1: 0,
+        p2: 0,
+        p3: 0
+      });
+      pendingTieInfo = null;
+      lotWinnerId = null;
+      renderCandidatesTable();
+    }
+
+    function loadSampleCandidates() {
+      candidates = [
+        { id: 1, name: "Dr. Ananya Sen", p1: 14, p2: 8, p3: 5 },
+        { id: 2, name: "Prof. Subhasish Roy", p1: 11, p2: 10, p3: 6 },
+        { id: 3, name: "Dr. Debashis Chatterjee", p1: 7, p2: 9, p3: 8 },
+        { id: 4, name: "Prof. Mausumi Bose", p1: 5, p2: 7, p3: 9 },
+        { id: 5, name: "Dr. Rakesh Mondal", p1: 3, p2: 6, p3: 7 }
+      ];
+      nextCandidateId = 6;
+      pendingTieInfo = null;
+      lotWinnerId = null;
+      renderCandidatesTable();
+    }
+
+    function clearAllCandidates() {
+      candidates = [];
+      pendingTieInfo = null;
+      lotWinnerId = null;
+      renderCandidatesTable();
+    }
+
+    function removeCandidate(id) {
+      candidates = candidates.filter(c => c.id !== id);
+      pendingTieInfo = null;
+      lotWinnerId = null;
+      renderCandidatesTable();
+    }
+
+    function updateCandidateField(id, field, value) {
+      const cand = candidates.find(c => c.id === id);
+      if (!cand) return;
+      if (field === "name") {
+        cand.name = value;
+      } else {
+        const num = Math.max(0, Math.floor(Number(value) || 0));
+        cand[field] = num;
+      }
+      pendingTieInfo = null;
+      lotWinnerId = null;
+      updateLiveTotals();
+    }
+
+    function updateLiveTotals() {
+      let sum1 = 0;
+      let sum2 = 0;
+      let sum3 = 0;
+      candidates.forEach(c => {
+        sum1 += Number(c.p1) || 0;
+        sum2 += Number(c.p2) || 0;
+        sum3 += Number(c.p3) || 0;
+      });
+      document.getElementById("total-p1").textContent = String(sum1);
+      document.getElementById("total-p2").textContent = String(sum2);
+      document.getElementById("total-p3").textContent = String(sum3);
+    }
+
+    function renderCandidatesTable() {
+      const tbody = document.getElementById("candidates-tbody");
+      tbody.innerHTML = "";
+
+      if (candidates.length === 0) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td colspan="6" style="text-align:center; padding:18px; color:var(--muted);">No candidates added yet. Use "+ Add Candidate" or "Load Sample Candidates" above.</td>`;
+        tbody.appendChild(tr);
+        updateLiveTotals();
+        return;
+      }
+
+      candidates.forEach((c, idx) => {
+        const tr = document.createElement("tr");
+
+        const tdNum = document.createElement("td");
+        tdNum.className = "num";
+        tdNum.textContent = String(idx + 1);
+
+        const tdName = document.createElement("td");
+        const nameInput = document.createElement("input");
+        nameInput.type = "text";
+        nameInput.value = c.name;
+        nameInput.setAttribute("aria-label", `Candidate ${idx + 1} Name`);
+        nameInput.addEventListener("input", e => updateCandidateField(c.id, "name", e.target.value));
+        tdName.appendChild(nameInput);
+
+        const makePrefCell = (field, labelSuffix) => {
+          const td = document.createElement("td");
+          td.className = "num";
+          const inp = document.createElement("input");
+          inp.type = "number";
+          inp.min = "0";
+          inp.step = "1";
+          inp.value = String(c[field]);
+          inp.setAttribute("aria-label", `${c.name} ${labelSuffix}`);
+          inp.addEventListener("input", e => {
+            const cleanVal = Math.max(0, Math.floor(Number(e.target.value) || 0));
+            inp.value = String(cleanVal);
+            updateCandidateField(c.id, field, cleanVal);
+          });
+          td.appendChild(inp);
+          return td;
+        };
+
+        const tdP1 = makePrefCell("p1", "1st Preference");
+        const tdP2 = makePrefCell("p2", "2nd Preference");
+        const tdP3 = makePrefCell("p3", "3rd Preference");
+
+        const tdAct = document.createElement("td");
+        tdAct.className = "num";
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-danger-sm";
+        delBtn.textContent = "Remove";
+        delBtn.onclick = () => removeCandidate(c.id);
+        tdAct.appendChild(delBtn);
+
+        tr.appendChild(tdNum);
+        tr.appendChild(tdName);
+        tr.appendChild(tdP1);
+        tr.appendChild(tdP2);
+        tr.appendChild(tdP3);
+        tr.appendChild(tdAct);
+        tbody.appendChild(tr);
+      });
+
+      updateLiveTotals();
+    }
+
+    function resolveTieByLot() {
+      if (!pendingTieInfo || !pendingTieInfo.tiedIds || pendingTieInfo.tiedIds.length === 0) return;
+      const pickIdx = Math.floor(Math.random() * pendingTieInfo.tiedIds.length);
+      lotWinnerId = pendingTieInfo.tiedIds[pickIdx];
+      calculateAndAnnounceWinners();
+    }
+
+    function calculateAndAnnounceWinners() {
+      const calc = calculateQuota(false);
+      const quota = activeQuota > 0 ? activeQuota : calc.quota;
+      const seats = activeSeats > 0 ? activeSeats : calc.seats;
+
+      document.getElementById("result-quota-badge").textContent =
+        `Quota Used: ${quota} (Seats: ${seats})`;
+
+      const logEl = document.getElementById("round-log");
+      const cardsEl = document.getElementById("winner-cards");
+      const titleEl = document.getElementById("winner-banner-title");
+      const tiePanel = document.getElementById("tie-lot-panel");
+      tiePanel.style.display = "none";
+
+      if (candidates.length === 0) {
+        titleEl.textContent = "No Candidates Available";
+        cardsEl.innerHTML = `<div class="winner-card"><div class="w-name">Please add at least one candidate.</div></div>`;
+        logEl.innerHTML = `<p>No candidates in list.</p>`;
+        return;
+      }
+
+      const effectiveQuota = quota > 0 ? quota : 1;
+      const logs = [];
+      const instName = getDisplayCollegeName();
+      logs.push(`<strong>College:</strong> ${escapeHtml(instName)} (University of Calcutta).`);
+      logs.push(`<strong>Round 1 (1st Preferences &amp; Quota Check):</strong> Quota = <strong>${effectiveQuota}</strong>, Seats to Fill = <strong>${seats}</strong>.`);
+
+      // Score candidates using 1st preference, then 2nd preference, then 3rd preference
+      const scored = candidates.map((c, index) => {
+        const displayName = (c.name || "").trim() || `Candidate ${index + 1}`;
+        const p1 = Number(c.p1) || 0;
+        const p2 = Number(c.p2) || 0;
+        const p3 = Number(c.p3) || 0;
+        return {
+          id: c.id,
+          name: displayName,
+          p1,
+          p2,
+          p3,
+          metQuota: p1 >= effectiveQuota,
+          surplus: Math.max(0, p1 - effectiveQuota)
+        };
+      });
+
+      const directQuotaWinners = scored
+        .filter(s => s.metQuota)
+        .sort((a, b) => (b.p1 - a.p1) || (b.p2 - a.p2) || (b.p3 - a.p3));
+
+      if (directQuotaWinners.length > 0) {
+        logs.push(
+          `Candidates meeting Quota (${effectiveQuota}) on 1st preferences: ` +
+          directQuotaWinners.map(w => `<strong>${escapeHtml(w.name)}</strong> (${w.p1} 1st prefs, surplus ${w.surplus})`).join(", ") + "."
+        );
+      } else {
+        logs.push(`No candidate reached the Quota of <strong>${effectiveQuota}</strong> on 1st preferences alone. Ranking by 1st, 2nd, and 3rd preference support.`);
+      }
+
+      // Rank remaining candidates by 1st pref, then 2nd pref transfer/tie-break, then 3rd pref
+      const remaining = scored
+        .filter(s => !s.metQuota)
+        .sort((a, b) => {
+          if (b.p1 !== a.p1) return b.p1 - a.p1;
+          if (b.p2 !== a.p2) return b.p2 - a.p2;
+          if (b.p3 !== a.p3) return b.p3 - a.p3;
+          if (lotWinnerId === a.id && lotWinnerId !== b.id) return -1;
+          if (lotWinnerId === b.id && lotWinnerId !== a.id) return 1;
+          return a.id - b.id;
+        });
+
+      logs.push(
+        `<strong>Round 2 (2nd &amp; 3rd Preference Tie-Break / Transfer Order):</strong> ` +
+        scored.map(s => `${escapeHtml(s.name)} [1st: ${s.p1}, 2nd: ${s.p2}, 3rd: ${s.p3}]`).join(" | ")
+      );
+
+      const orderedPool = [...directQuotaWinners, ...remaining];
+      const winners = orderedPool.slice(0, Math.min(seats, orderedPool.length));
+
+      // Detect exact tie across 1st, 2nd, and 3rd prefs around the cutoff boundary
+      if (orderedPool.length > seats) {
+        const cutoffCand = orderedPool[seats - 1];
+        const nextCand = orderedPool[seats];
+        const isExactTie =
+          cutoffCand.p1 === nextCand.p1 &&
+          cutoffCand.p2 === nextCand.p2 &&
+          cutoffCand.p3 === nextCand.p3;
+
+        if (isExactTie && !lotWinnerId) {
+          const tiedGroup = orderedPool.filter(
+            x => x.p1 === cutoffCand.p1 && x.p2 === cutoffCand.p2 && x.p3 === cutoffCand.p3
+          );
+          pendingTieInfo = { tiedIds: tiedGroup.map(x => x.id) };
+          tiePanel.style.display = "block";
+          document.getElementById("tie-lot-message").textContent =
+            `Exact tie across 1st, 2nd, and 3rd preferences between: ${tiedGroup.map(x => x.name).join(", ")}. Click below to draw lots.`;
+          logs.push(`<strong>Tie Notice:</strong> Exact tie detected among ${tiedGroup.map(x => escapeHtml(x.name)).join(", ")}. Presiding Officer lot available.`);
+        }
+      }
+
+      if (lotWinnerId) {
+        const picked = scored.find(s => s.id === lotWinnerId);
+        if (picked) {
+          logs.push(`<strong>Presiding Officer Lot Drawn:</strong> Priority awarded to <strong>${escapeHtml(picked.name)}</strong>.`);
+        }
+      }
+
+      logs.push(
+        `<strong>Final Announcement (${winners.length} of ${seats} Seat(s) Filled):</strong> ` +
+        winners.map((w, i) => `Seat ${i + 1}: <strong>${escapeHtml(w.name)}</strong>`).join(" • ")
+      );
+
+      titleEl.textContent = `Announced Winners (${winners.length} of ${seats} Seat${seats > 1 ? "s" : ""})`;
+      document.getElementById("winner-banner-subtitle").textContent =
+        `College: ${instName} (University of Calcutta)`;
+      cardsEl.innerHTML = winners.map((w, idx) => `
+        <div class="winner-card">
+          <div class="seat-tag">Elected • Seat #${idx + 1}</div>
+          <div class="w-name">${escapeHtml(w.name)}</div>
+          <div class="w-meta">1st Pref: ${w.p1} | 2nd Pref: ${w.p2} | 3rd Pref: ${w.p3}</div>
+        </div>
+      `).join("");
+
+      logEl.innerHTML = logs.map(line => `<p>${line}</p>`).join("");
+    }
+
+    function copyAndPrintResult() {
+      const instName = getDisplayCollegeName();
+      const cards = Array.from(document.querySelectorAll("#winner-cards .winner-card"));
+      const summaryLines = cards.map(c => c.innerText.replace(/\n+/g, " — "));
+      const text = [
+        `${instName} — Governing Body Election (Elected Teacher Representatives)`,
+        `Quota Used: ${activeQuota} | Seats: ${activeSeats}`,
+        ...summaryLines
+      ].join("\n");
+
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) {
+        // Ignore clipboard errors in restricted frames
+      }
+
+      window.print();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Initialize immediately on load
+    applyFixedCollegeName();
+    calculateQuota(false);
+    renderCandidatesTable();
+    calculateAndAnnounceWinners();
+    switchView("all");
+  </script>
+</body>
+</html>
